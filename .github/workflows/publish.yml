@@ -3,18 +3,25 @@ on:
   release:
     types: [published]
 
+# id-token: write for RubyGems trusted publishing.
+# contents: write because `rake release` pushes the version tag when it is missing.
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     if: github.event.release.target_commitish == 'main'
+    environment: rubygems-publish
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
-      - run: gem build bagdock.gemspec
+          bundler-cache: true
       - uses: rubygems/release-gem@v1
+        with:
+          # RubyGems account ID that owns the pending trusted publisher. Needed
+          # only for the gem's first push; set as a repository variable.
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
