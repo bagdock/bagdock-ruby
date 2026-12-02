@@ -1,6 +1,8 @@
+require_relative "lib/bagdock/version"
+
 Gem::Specification.new do |s|
   s.name        = "bagdock"
-  s.version     = "0.1.0"
+  s.version     = Bagdock::VERSION
   s.summary     = "Official Bagdock API client for Ruby"
   s.description = "Ruby client for the Bagdock self-storage platform API"
   s.authors     = ["Bagdock"]
